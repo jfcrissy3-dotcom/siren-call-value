@@ -1,0 +1,1171 @@
+{
+  "metadata": {
+    "source_submission_file": "submission_latest_96392.csv",
+    "official_score_percent": 96.392,
+    "rows": 25698,
+    "columns": [
+      "CALL_id",
+      "VALUE"
+    ],
+    "missing_values": 0,
+    "duplicate_call_ids": 0,
+    "notes": [
+      "This file contains predictions only; it does not include holdout labels.",
+      "Raw PII fields were not included in this website-safe summary.",
+      "Use this JSON for charts; do not ship raw training or holdout CSVs to the browser."
+    ]
+  },
+  "score_journey": [
+    {
+      "model": "Clean modeling-only baseline",
+      "score_percent": 78.114,
+      "source": "Official leaderboard/user-reported"
+    },
+    {
+      "model": "Improved modeling-only model",
+      "score_percent": 87.302,
+      "source": "Official leaderboard/user-reported"
+    },
+    {
+      "model": "Latest OOF target-encoding model",
+      "score_percent": 96.392,
+      "source": "Official leaderboard/user-reported from latest submission.csv"
+    }
+  ],
+  "overall_prediction_stats": {
+    "count": 25698,
+    "mean": 2256.59,
+    "median": 997.82,
+    "min": 0.0,
+    "p10": 53.55,
+    "p25": 54.97,
+    "p75": 3251.89,
+    "p90": 6012.01,
+    "max": 46286.84,
+    "sum": 57989921.63
+  },
+  "segment_prediction_stats": [
+    {
+      "segment": "Accepted loans",
+      "count": 14445,
+      "mean": 3971.94,
+      "median": 2905.41,
+      "min": 0.0,
+      "p10": 943.92,
+      "p25": 1666.13,
+      "p75": 4919.62,
+      "p90": 7877.11,
+      "max": 46286.84,
+      "sum": 57374689.11
+    },
+    {
+      "segment": "Rejected calls",
+      "count": 11253,
+      "mean": 54.67,
+      "median": 54.69,
+      "min": 32.66,
+      "p10": 50.69,
+      "p25": 53.67,
+      "p75": 55.79,
+      "p90": 58.1,
+      "max": 78.62,
+      "sum": 615232.52
+    }
+  ],
+  "predicted_value_bands": [
+    {
+      "predicted_value_band": "\u22640",
+      "count": 16,
+      "mean": 0.0
+    },
+    {
+      "predicted_value_band": "$0\u201350",
+      "count": 1015,
+      "mean": 45.35
+    },
+    {
+      "predicted_value_band": "$50\u2013100",
+      "count": 10240,
+      "mean": 55.6
+    },
+    {
+      "predicted_value_band": "$100\u2013250",
+      "count": 44,
+      "mean": 210.81
+    },
+    {
+      "predicted_value_band": "$250\u2013500",
+      "count": 295,
+      "mean": 394.75
+    },
+    {
+      "predicted_value_band": "$500\u20131k",
+      "count": 1243,
+      "mean": 767.45
+    },
+    {
+      "predicted_value_band": "$1k\u20131.5k",
+      "count": 1487,
+      "mean": 1254.8
+    },
+    {
+      "predicted_value_band": "$1.5k\u20132.5k",
+      "count": 3013,
+      "mean": 1991.58
+    },
+    {
+      "predicted_value_band": "$2.5k\u20135k",
+      "count": 4819,
+      "mean": 3564.56
+    },
+    {
+      "predicted_value_band": ">$5k",
+      "count": 3526,
+      "mean": 8862.95
+    }
+  ],
+  "prediction_histogram": [
+    {
+      "bin_start": 0.0,
+      "bin_end": 1157.17,
+      "count": 13295
+    },
+    {
+      "bin_start": 1157.17,
+      "bin_end": 2314.34,
+      "count": 3518
+    },
+    {
+      "bin_start": 2314.34,
+      "bin_end": 3471.51,
+      "count": 2937
+    },
+    {
+      "bin_start": 3471.51,
+      "bin_end": 4628.68,
+      "count": 1930
+    },
+    {
+      "bin_start": 4628.68,
+      "bin_end": 5785.85,
+      "count": 1297
+    },
+    {
+      "bin_start": 5785.85,
+      "bin_end": 6943.03,
+      "count": 823
+    },
+    {
+      "bin_start": 6943.03,
+      "bin_end": 8100.2,
+      "count": 544
+    },
+    {
+      "bin_start": 8100.2,
+      "bin_end": 9257.37,
+      "count": 348
+    },
+    {
+      "bin_start": 9257.37,
+      "bin_end": 10414.54,
+      "count": 250
+    },
+    {
+      "bin_start": 10414.54,
+      "bin_end": 11571.71,
+      "count": 187
+    },
+    {
+      "bin_start": 11571.71,
+      "bin_end": 12728.88,
+      "count": 117
+    },
+    {
+      "bin_start": 12728.88,
+      "bin_end": 13886.05,
+      "count": 98
+    },
+    {
+      "bin_start": 13886.05,
+      "bin_end": 15043.22,
+      "count": 50
+    },
+    {
+      "bin_start": 15043.22,
+      "bin_end": 16200.39,
+      "count": 48
+    },
+    {
+      "bin_start": 16200.39,
+      "bin_end": 17357.56,
+      "count": 37
+    },
+    {
+      "bin_start": 17357.56,
+      "bin_end": 18514.74,
+      "count": 36
+    },
+    {
+      "bin_start": 18514.74,
+      "bin_end": 19671.91,
+      "count": 29
+    },
+    {
+      "bin_start": 19671.91,
+      "bin_end": 20829.08,
+      "count": 29
+    },
+    {
+      "bin_start": 20829.08,
+      "bin_end": 21986.25,
+      "count": 14
+    },
+    {
+      "bin_start": 21986.25,
+      "bin_end": 23143.42,
+      "count": 13
+    },
+    {
+      "bin_start": 23143.42,
+      "bin_end": 24300.59,
+      "count": 18
+    },
+    {
+      "bin_start": 24300.59,
+      "bin_end": 25457.76,
+      "count": 11
+    },
+    {
+      "bin_start": 25457.76,
+      "bin_end": 26614.93,
+      "count": 11
+    },
+    {
+      "bin_start": 26614.93,
+      "bin_end": 27772.1,
+      "count": 4
+    },
+    {
+      "bin_start": 27772.1,
+      "bin_end": 28929.27,
+      "count": 9
+    },
+    {
+      "bin_start": 28929.27,
+      "bin_end": 30086.45,
+      "count": 10
+    },
+    {
+      "bin_start": 30086.45,
+      "bin_end": 31243.62,
+      "count": 2
+    },
+    {
+      "bin_start": 31243.62,
+      "bin_end": 32400.79,
+      "count": 1
+    },
+    {
+      "bin_start": 32400.79,
+      "bin_end": 33557.96,
+      "count": 9
+    },
+    {
+      "bin_start": 33557.96,
+      "bin_end": 34715.13,
+      "count": 3
+    },
+    {
+      "bin_start": 34715.13,
+      "bin_end": 35872.3,
+      "count": 2
+    },
+    {
+      "bin_start": 35872.3,
+      "bin_end": 37029.47,
+      "count": 1
+    },
+    {
+      "bin_start": 37029.47,
+      "bin_end": 38186.64,
+      "count": 2
+    },
+    {
+      "bin_start": 38186.64,
+      "bin_end": 39343.81,
+      "count": 7
+    },
+    {
+      "bin_start": 39343.81,
+      "bin_end": 40500.98,
+      "count": 4
+    },
+    {
+      "bin_start": 40500.98,
+      "bin_end": 41658.16,
+      "count": 1
+    },
+    {
+      "bin_start": 41658.16,
+      "bin_end": 42815.33,
+      "count": 1
+    },
+    {
+      "bin_start": 42815.33,
+      "bin_end": 43972.5,
+      "count": 0
+    },
+    {
+      "bin_start": 43972.5,
+      "bin_end": 45129.67,
+      "count": 1
+    },
+    {
+      "bin_start": 45129.67,
+      "bin_end": 46286.84,
+      "count": 1
+    }
+  ],
+  "by_repayment_status": [
+    {
+      "LOAN_REPAYMENT_payment_status": "60-days delinquent",
+      "count": 272,
+      "mean": 6190.47,
+      "median": 4377.46,
+      "total": 1683808.83
+    },
+    {
+      "LOAN_REPAYMENT_payment_status": "30-days delinquent",
+      "count": 1147,
+      "mean": 5497.43,
+      "median": 4109.58,
+      "total": 6305550.24
+    },
+    {
+      "LOAN_REPAYMENT_payment_status": "on_time",
+      "count": 10140,
+      "mean": 4161.83,
+      "median": 3086.22,
+      "total": 42200995.06
+    },
+    {
+      "LOAN_REPAYMENT_payment_status": "charged_off",
+      "count": 750,
+      "mean": 2639.86,
+      "median": 2234.99,
+      "total": 1979891.69
+    },
+    {
+      "LOAN_REPAYMENT_payment_status": "loan_closed",
+      "count": 2136,
+      "mean": 2436.54,
+      "median": 1972.06,
+      "total": 5204443.29
+    },
+    {
+      "LOAN_REPAYMENT_payment_status": null,
+      "count": 11253,
+      "mean": 54.67,
+      "median": 54.69,
+      "total": 615232.52
+    }
+  ],
+  "by_loan_acceptance": [
+    {
+      "segment": "Accepted loans",
+      "count": 14445,
+      "mean": 3971.94,
+      "median": 2905.41,
+      "total": 57374689.11
+    },
+    {
+      "segment": "Rejected calls",
+      "count": 11253,
+      "mean": 54.67,
+      "median": 54.69,
+      "total": 615232.52
+    }
+  ],
+  "by_loan_purpose": [
+    {
+      "LOAN_APPLICATION_loan_purpose": "Adoption/Fertility",
+      "count": 255,
+      "mean": 6294.18,
+      "median": 3327.59,
+      "total": 1605015.5
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Starting a Small Business",
+      "count": 1308,
+      "mean": 5666.85,
+      "median": 2425.55,
+      "total": 7412245.65
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Home Improvements",
+      "count": 2974,
+      "mean": 2904.49,
+      "median": 1817.7,
+      "total": 8637966.66
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Medical Expenses",
+      "count": 2001,
+      "mean": 2809.54,
+      "median": 1186.73,
+      "total": 5621890.68
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Legal Fees",
+      "count": 264,
+      "mean": 2417.46,
+      "median": 1711.57,
+      "total": 638210.01
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Wedding Expenses",
+      "count": 725,
+      "mean": 2275.31,
+      "median": 1036.44,
+      "total": 1649600.21
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Debt Consolidation",
+      "count": 10037,
+      "mean": 2263.4,
+      "median": 1501.38,
+      "total": 22717707.57
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Car Purchase/Repairs",
+      "count": 1283,
+      "mean": 1752.41,
+      "median": 925.84,
+      "total": 2248339.12
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Education Costs",
+      "count": 1018,
+      "mean": 1551.16,
+      "median": 884.94,
+      "total": 1579077.5
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Funeral Costs",
+      "count": 262,
+      "mean": 1445.67,
+      "median": 1086.96,
+      "total": 378764.28
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Relocation for Job",
+      "count": 501,
+      "mean": 1240.93,
+      "median": 660.47,
+      "total": 621705.28
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Covering Income Gaps",
+      "count": 229,
+      "mean": 1237.74,
+      "median": 719.02,
+      "total": 283441.66
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Large Purchases",
+      "count": 507,
+      "mean": 1169.96,
+      "median": 652.21,
+      "total": 593171.63
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Vacation or Travel",
+      "count": 528,
+      "mean": 1165.28,
+      "median": 601.4,
+      "total": 615266.78
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Family Support",
+      "count": 493,
+      "mean": 1163.7,
+      "median": 690.44,
+      "total": 573704.33
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Paying Off Taxes",
+      "count": 756,
+      "mean": 1126.45,
+      "median": 641.71,
+      "total": 851596.55
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Moving Costs",
+      "count": 794,
+      "mean": 921.33,
+      "median": 556.08,
+      "total": 731536.77
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Emergency Expenses",
+      "count": 1250,
+      "mean": 712.78,
+      "median": 414.86,
+      "total": 890973.82
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Gifts/Celebrations",
+      "count": 267,
+      "mean": 675.27,
+      "median": 458.42,
+      "total": 180296.75
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Building Credit",
+      "count": 246,
+      "mean": 648.01,
+      "median": 363.74,
+      "total": 159410.88
+    }
+  ],
+  "by_loan_purpose_and_segment": [
+    {
+      "LOAN_APPLICATION_loan_purpose": "Adoption/Fertility",
+      "segment": "Accepted loans",
+      "count": 149,
+      "mean": 10733.02,
+      "median": 8183.37,
+      "total": 1599219.95
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Starting a Small Business",
+      "segment": "Accepted loans",
+      "count": 745,
+      "mean": 9908.25,
+      "median": 7179.57,
+      "total": 7381649.94
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Home Improvements",
+      "segment": "Accepted loans",
+      "count": 1693,
+      "mean": 5060.62,
+      "median": 4098.4,
+      "total": 8567634.07
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Medical Expenses",
+      "segment": "Accepted loans",
+      "count": 1126,
+      "mean": 4950.54,
+      "median": 3864.51,
+      "total": 5574305.52
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Debt Consolidation",
+      "segment": "Accepted loans",
+      "count": 5599,
+      "mean": 4014.25,
+      "median": 3366.01,
+      "total": 22475805.3
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Legal Fees",
+      "segment": "Accepted loans",
+      "count": 161,
+      "mean": 3929.14,
+      "median": 3101.94,
+      "total": 632592.34
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Wedding Expenses",
+      "segment": "Accepted loans",
+      "count": 418,
+      "mean": 3906.15,
+      "median": 3100.38,
+      "total": 1632771.55
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Car Purchase/Repairs",
+      "segment": "Accepted loans",
+      "count": 712,
+      "mean": 3113.64,
+      "median": 2523.06,
+      "total": 2216910.85
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Education Costs",
+      "segment": "Accepted loans",
+      "count": 562,
+      "mean": 2765.46,
+      "median": 2260.77,
+      "total": 1554189.69
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Funeral Costs",
+      "segment": "Accepted loans",
+      "count": 152,
+      "mean": 2451.94,
+      "median": 2121.13,
+      "total": 372694.7
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Relocation for Job",
+      "segment": "Accepted loans",
+      "count": 270,
+      "mean": 2255.8,
+      "median": 1828.82,
+      "total": 609065.44
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Vacation or Travel",
+      "segment": "Accepted loans",
+      "count": 285,
+      "mean": 2111.56,
+      "median": 1808.92,
+      "total": 601793.59
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Covering Income Gaps",
+      "segment": "Accepted loans",
+      "count": 135,
+      "mean": 2061.1,
+      "median": 1781.56,
+      "total": 278247.96
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Large Purchases",
+      "segment": "Accepted loans",
+      "count": 290,
+      "mean": 2003.73,
+      "median": 1697.72,
+      "total": 581082.49
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Family Support",
+      "segment": "Accepted loans",
+      "count": 281,
+      "mean": 2000.34,
+      "median": 1702.02,
+      "total": 562096.5
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Paying Off Taxes",
+      "segment": "Accepted loans",
+      "count": 427,
+      "mean": 1952.3,
+      "median": 1695.06,
+      "total": 833634.13
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Moving Costs",
+      "segment": "Accepted loans",
+      "count": 448,
+      "mean": 1590.94,
+      "median": 1299.51,
+      "total": 712743.23
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Emergency Expenses",
+      "segment": "Accepted loans",
+      "count": 693,
+      "mean": 1241.39,
+      "median": 971.57,
+      "total": 860285.03
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Gifts/Celebrations",
+      "segment": "Accepted loans",
+      "count": 157,
+      "mean": 1109.73,
+      "median": 952.13,
+      "total": 174226.85
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Building Credit",
+      "segment": "Accepted loans",
+      "count": 142,
+      "mean": 1082.68,
+      "median": 848.06,
+      "total": 153739.98
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Large Purchases",
+      "segment": "Rejected calls",
+      "count": 217,
+      "mean": 55.71,
+      "median": 55.05,
+      "total": 12089.14
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Vacation or Travel",
+      "segment": "Rejected calls",
+      "count": 243,
+      "mean": 55.45,
+      "median": 55.4,
+      "total": 13473.19
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Covering Income Gaps",
+      "segment": "Rejected calls",
+      "count": 94,
+      "mean": 55.25,
+      "median": 55.32,
+      "total": 5193.7
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Funeral Costs",
+      "segment": "Rejected calls",
+      "count": 110,
+      "mean": 55.18,
+      "median": 55.4,
+      "total": 6069.58
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Gifts/Celebrations",
+      "segment": "Rejected calls",
+      "count": 110,
+      "mean": 55.18,
+      "median": 55.1,
+      "total": 6069.9
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Emergency Expenses",
+      "segment": "Rejected calls",
+      "count": 557,
+      "mean": 55.1,
+      "median": 55.09,
+      "total": 30688.79
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Car Purchase/Repairs",
+      "segment": "Rejected calls",
+      "count": 571,
+      "mean": 55.04,
+      "median": 55.01,
+      "total": 31428.27
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Home Improvements",
+      "segment": "Rejected calls",
+      "count": 1281,
+      "mean": 54.9,
+      "median": 54.97,
+      "total": 70332.59
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Wedding Expenses",
+      "segment": "Rejected calls",
+      "count": 307,
+      "mean": 54.82,
+      "median": 54.85,
+      "total": 16828.66
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Family Support",
+      "segment": "Rejected calls",
+      "count": 212,
+      "mean": 54.75,
+      "median": 54.58,
+      "total": 11607.83
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Relocation for Job",
+      "segment": "Rejected calls",
+      "count": 231,
+      "mean": 54.72,
+      "median": 54.63,
+      "total": 12639.84
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Adoption/Fertility",
+      "segment": "Rejected calls",
+      "count": 106,
+      "mean": 54.68,
+      "median": 54.92,
+      "total": 5795.55
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Paying Off Taxes",
+      "segment": "Rejected calls",
+      "count": 329,
+      "mean": 54.6,
+      "median": 54.65,
+      "total": 17962.42
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Education Costs",
+      "segment": "Rejected calls",
+      "count": 456,
+      "mean": 54.58,
+      "median": 54.48,
+      "total": 24887.81
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Legal Fees",
+      "segment": "Rejected calls",
+      "count": 103,
+      "mean": 54.54,
+      "median": 54.6,
+      "total": 5617.67
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Building Credit",
+      "segment": "Rejected calls",
+      "count": 104,
+      "mean": 54.53,
+      "median": 54.4,
+      "total": 5670.9
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Debt Consolidation",
+      "segment": "Rejected calls",
+      "count": 4438,
+      "mean": 54.51,
+      "median": 54.53,
+      "total": 241902.27
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Medical Expenses",
+      "segment": "Rejected calls",
+      "count": 875,
+      "mean": 54.38,
+      "median": 54.48,
+      "total": 47585.16
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Starting a Small Business",
+      "segment": "Rejected calls",
+      "count": 563,
+      "mean": 54.34,
+      "median": 54.32,
+      "total": 30595.71
+    },
+    {
+      "LOAN_APPLICATION_loan_purpose": "Moving Costs",
+      "segment": "Rejected calls",
+      "count": 346,
+      "mean": 54.32,
+      "median": 54.76,
+      "total": 18793.54
+    }
+  ],
+  "by_urban_rural": [
+    {
+      "CLIENT_urban_vs_rural": "Urban",
+      "count": 21017,
+      "mean": 2310.4,
+      "median": 1116.11,
+      "total": 48557737.36
+    },
+    {
+      "CLIENT_urban_vs_rural": "Rural",
+      "count": 4681,
+      "mean": 2014.99,
+      "median": 66.42,
+      "total": 9432184.27
+    }
+  ],
+  "by_state_top15": [
+    {
+      "CLIENT_state": "Nebraska",
+      "count": 187,
+      "mean": 2572.79,
+      "median": 1195.91,
+      "total": 481110.84
+    },
+    {
+      "CLIENT_state": "Massachusetts",
+      "count": 513,
+      "mean": 2498.9,
+      "median": 1237.3,
+      "total": 1281934.14
+    },
+    {
+      "CLIENT_state": "Iowa",
+      "count": 213,
+      "mean": 2452.4,
+      "median": 1270.23,
+      "total": 522361.74
+    },
+    {
+      "CLIENT_state": "North Dakota",
+      "count": 59,
+      "mean": 2441.89,
+      "median": 61.48,
+      "total": 144071.77
+    },
+    {
+      "CLIENT_state": "Louisiana",
+      "count": 367,
+      "mean": 2441.42,
+      "median": 1102.93,
+      "total": 896001.61
+    },
+    {
+      "CLIENT_state": "Virginia",
+      "count": 694,
+      "mean": 2419.79,
+      "median": 1011.2,
+      "total": 1679334.99
+    },
+    {
+      "CLIENT_state": "New York",
+      "count": 1593,
+      "mean": 2413.99,
+      "median": 1098.37,
+      "total": 3845483.09
+    },
+    {
+      "CLIENT_state": "Nevada",
+      "count": 263,
+      "mean": 2400.88,
+      "median": 1183.97,
+      "total": 631432.1
+    },
+    {
+      "CLIENT_state": "Arizona",
+      "count": 559,
+      "mean": 2385.62,
+      "median": 1309.07,
+      "total": 1333562.14
+    },
+    {
+      "CLIENT_state": "New Jersey",
+      "count": 603,
+      "mean": 2377.91,
+      "median": 1057.49,
+      "total": 1433878.12
+    },
+    {
+      "CLIENT_state": "Indiana",
+      "count": 554,
+      "mean": 2355.19,
+      "median": 1214.85,
+      "total": 1304774.49
+    },
+    {
+      "CLIENT_state": "Mississippi",
+      "count": 247,
+      "mean": 2354.78,
+      "median": 1176.65,
+      "total": 581630.84
+    },
+    {
+      "CLIENT_state": "Florida",
+      "count": 1767,
+      "mean": 2352.39,
+      "median": 1057.19,
+      "total": 4156679.91
+    },
+    {
+      "CLIENT_state": "Oklahoma",
+      "count": 308,
+      "mean": 2350.28,
+      "median": 1098.03,
+      "total": 723884.97
+    },
+    {
+      "CLIENT_state": "Michigan",
+      "count": 827,
+      "mean": 2338.71,
+      "median": 1038.21,
+      "total": 1934111.64
+    }
+  ],
+  "fairness_aggregate_examples": {
+    "by_sex": [
+      {
+        "CLIENT_sex": "Female",
+        "count": 13124,
+        "mean": 2279.98,
+        "median": 1027.99,
+        "total": 29922445.22
+      },
+      {
+        "CLIENT_sex": "Male",
+        "count": 12574,
+        "mean": 2232.18,
+        "median": 967.86,
+        "total": 28067476.41
+      }
+    ],
+    "by_race": [
+      {
+        "CLIENT_race": "White; Black",
+        "count": 244,
+        "mean": 2874.39,
+        "median": 1090.1,
+        "total": 701351.12
+      },
+      {
+        "CLIENT_race": "Asian alone",
+        "count": 1612,
+        "mean": 2435.72,
+        "median": 1285.94,
+        "total": 3926380.47
+      },
+      {
+        "CLIENT_race": "Some Other Race (SOR) alone",
+        "count": 2295,
+        "mean": 2420.97,
+        "median": 1282.71,
+        "total": 5556133.18
+      },
+      {
+        "CLIENT_race": "White; Asian",
+        "count": 206,
+        "mean": 2401.77,
+        "median": 973.38,
+        "total": 494763.79
+      },
+      {
+        "CLIENT_race": "White; SOR",
+        "count": 1470,
+        "mean": 2398.13,
+        "median": 1068.53,
+        "total": 3525257.4
+      },
+      {
+        "CLIENT_race": "Black alone",
+        "count": 3218,
+        "mean": 2304.64,
+        "median": 1038.23,
+        "total": 7416325.28
+      },
+      {
+        "CLIENT_race": "White alone",
+        "count": 15649,
+        "mean": 2188.0,
+        "median": 920.21,
+        "total": 34240032.59
+      },
+      {
+        "CLIENT_race": "White; AIAN",
+        "count": 267,
+        "mean": 2071.99,
+        "median": 64.15,
+        "total": 553222.01
+      },
+      {
+        "CLIENT_race": "American Indian or Alaskan Native (AIAN) alone",
+        "count": 303,
+        "mean": 2008.49,
+        "median": 532.62,
+        "total": 608573.14
+      },
+      {
+        "CLIENT_race": "Black; SOR",
+        "count": 79,
+        "mean": 1984.96,
+        "median": 970.73,
+        "total": 156811.59
+      }
+    ],
+    "by_urban_rural": [
+      {
+        "CLIENT_urban_vs_rural": "Urban",
+        "count": 21017,
+        "mean": 2310.4,
+        "median": 1116.11,
+        "total": 48557737.36
+      },
+      {
+        "CLIENT_urban_vs_rural": "Rural",
+        "count": 4681,
+        "mean": 2014.99,
+        "median": 66.42,
+        "total": 9432184.27
+      }
+    ],
+    "note": "Protected and proxy-sensitive fields are included only in aggregate to support fairness audit visuals; do not use them as production decision rules."
+  },
+  "by_credit_score_band": [
+    {
+      "credit_score_band": "580\u2013669",
+      "count": 7407,
+      "mean": 2709.67,
+      "median": 1531.48,
+      "total": 20070517.67
+    },
+    {
+      "credit_score_band": "<580",
+      "count": 2276,
+      "mean": 2645.43,
+      "median": 1656.05,
+      "total": 6021006.85
+    },
+    {
+      "credit_score_band": "670\u2013739",
+      "count": 8002,
+      "mean": 2266.81,
+      "median": 1082.4,
+      "total": 18139015.32
+    },
+    {
+      "credit_score_band": "740\u2013799",
+      "count": 4159,
+      "mean": 1766.48,
+      "median": 65.39,
+      "total": 7346800.37
+    },
+    {
+      "credit_score_band": "800\u2013850",
+      "count": 3854,
+      "mean": 1663.88,
+      "median": 55.9,
+      "total": 6412581.42
+    }
+  ],
+  "by_age_band": [
+    {
+      "age_band": null,
+      "count": 265,
+      "mean": 2477.85,
+      "median": 1475.49,
+      "total": 656631.44
+    },
+    {
+      "age_band": "<25",
+      "count": 7768,
+      "mean": 2367.56,
+      "median": 1182.44,
+      "total": 18391224.11
+    },
+    {
+      "age_band": "25\u201334",
+      "count": 3517,
+      "mean": 2314.25,
+      "median": 1088.53,
+      "total": 8139221.76
+    },
+    {
+      "age_band": "35\u201344",
+      "count": 3315,
+      "mean": 2262.92,
+      "median": 879.76,
+      "total": 7501568.72
+    },
+    {
+      "age_band": "45\u201354",
+      "count": 3019,
+      "mean": 2229.3,
+      "median": 904.08,
+      "total": 6730269.82
+    },
+    {
+      "age_band": "55\u201364",
+      "count": 3433,
+      "mean": 2168.79,
+      "median": 796.14,
+      "total": 7445462.61
+    },
+    {
+      "age_band": "65+",
+      "count": 4381,
+      "mean": 2082.98,
+      "median": 860.54,
+      "total": 9125543.17
+    }
+  ]
+}

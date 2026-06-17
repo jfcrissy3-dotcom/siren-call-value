@@ -1,0 +1,40 @@
+{
+  "bands": [
+    {
+      "band": "300-550",
+      "n": 5524,
+      "acceptance_rate": 62.8,
+      "avg_offer_rate": 11.76
+    },
+    {
+      "band": "550-620",
+      "n": 43527,
+      "acceptance_rate": 64.0,
+      "avg_offer_rate": 12.87
+    },
+    {
+      "band": "620-670",
+      "n": 38394,
+      "acceptance_rate": 61.5,
+      "avg_offer_rate": 14.08
+    },
+    {
+      "band": "670-720",
+      "n": 53318,
+      "acceptance_rate": 57.6,
+      "avg_offer_rate": 15.1
+    },
+    {
+      "band": "720-770",
+      "n": 39959,
+      "acceptance_rate": 51.1,
+      "avg_offer_rate": 16.14
+    },
+    {
+      "band": "770-850",
+      "n": 50554,
+      "acceptance_rate": 44.9,
+      "avg_offer_rate": 17.7
+    }
+  ]
+}

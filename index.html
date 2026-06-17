@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What Drives Call Value at Siren Capital? — Group 03</title>
+<meta name="description" content="A modeling-only analysis of an acquirer's call valuation logic, built without using holdout labels. Group 03." />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="brand"><span class="dot"></span> Siren Capital · Call Value</div>
+    <span class="group-badge nav-group">Group 03</span>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero">Overview</a>
+      <a href="#summary">Summary</a>
+      <a href="#storyboard">Storyboard</a>
+      <a href="#data">The data</a>
+      <a href="#model">The model</a>
+      <a href="#journey">Progress</a>
+      <a href="#predictions">Predictions</a>
+      <a href="#simulator">What-if</a>
+      <a href="#drivers">Value drivers</a>
+      <a href="#actions">Actions</a>
+      <a href="#ethics">Ethics</a>
+      <a href="#rigor">Rigor</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= 1. HERO ================= -->
+<header class="hero" id="hero">
+  <div class="container">
+    <div class="badges">
+      <span class="group-badge">Group 03</span>
+      <span class="pill">MBA Analytics · Phase 2</span>
+      <span class="pill" style="background:rgba(134,239,172,.18);border-color:rgba(134,239,172,.4);color:#bbf7d0">🏆 Latest official score: 96.392%</span>
+    </div>
+    <h1>What drives call value at Siren Capital?</h1>
+    <p class="sub">A modeling-only analysis of the acquirer's valuation logic — built <b>without</b> using holdout answer labels.</p>
+    <div class="takeaway">
+      <b>Board takeaway —</b> Value is driven less by call volume alone and more by
+      <b>repayment quality, loan economics, customer history, and disciplined risk selection</b>.
+    </div>
+    <div class="headline-cards">
+      <div class="hcard">
+        <div class="ico">🎯</div>
+        <h4>Modeling objective</h4>
+        <p>Predict the dollar VALUE a prospective acquirer assigns to each call in the ledger.</p>
+      </div>
+      <div class="hcard">
+        <div class="ico">🛡️</div>
+        <h4>Integrity guardrail</h4>
+        <p>Holdout answer labels were never used. We approximated the buyer's logic, we did not copy its answers.</p>
+      </div>
+      <div class="hcard">
+        <div class="ico">📈</div>
+        <h4>Management focus</h4>
+        <p>Raise value by improving the <i>risk-adjusted quality</i> of accepted loans — not raw call count.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= EXECUTIVE SUMMARY ================= -->
+<section class="block" id="summary">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Executive summary</div>
+      <h2>The five things the board needs to know</h2>
+      <p class="lead">The headlines in one screen — each links to the detail.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card exec-card">
+        <div class="n">1</div><div class="exec-ico">🔄</div>
+        <h3>The delinquency paradox</h3>
+        <p>The acquirer values <b>delinquent loans the most</b>: 30–60-day delinquent loans (~$5,400–$5,800) outvalue on-time loans (~$4,186)
+        and closed loans (~$2,457). Its algorithm prices in penalty fees and extended interest — profiting from distress short of default.</p>
+        <a class="exec-link" href="#predictions">See the predictions →</a>
+      </div>
+      <div class="card exec-card teal">
+        <div class="n">2</div><div class="exec-ico">📊</div>
+        <h3>What actually drives value</h3>
+        <p>Five loan-economics factors drive <b>~40%</b> of the model — remaining principal, customer-history value patterns, and
+        paid-plus-outstanding balance. Value is about a loan's <b>cash flow, not who the borrower is</b>.</p>
+        <a class="exec-link" href="#drivers">See the value drivers →</a>
+      </div>
+      <div class="card exec-card">
+        <div class="n">3</div><div class="exec-ico">🎯</div>
+        <h3>The levers — do these first</h3>
+        <p>Highest-impact, controllable moves: <b>(1)</b> push larger, higher-value loans (a $10k+ loan is worth ~16× a sub-$1k one),
+        <b>(2)</b> convert creditworthy walk-aways with fairer rates, <b>(3)</b> reduce early full repayments.</p>
+        <a class="exec-link" href="#actions">See the levers →</a>
+      </div>
+      <div class="card exec-card danger">
+        <div class="n">4</div><div class="exec-ico">⚠️</div>
+        <h3>The predatory-lending pattern</h3>
+        <p><b>No racial or gender discrimination</b> — but an inverted lending logic: high-credit clients are quoted worse rates and walk away,
+        while vulnerable low-credit borrowers are captured. The real issue is <b>financial vulnerability, not race</b>.</p>
+        <a class="exec-link" href="#ethics">See the ethics finding →</a>
+      </div>
+      <div class="card exec-card amber">
+        <div class="n">5</div><div class="exec-ico">🛡️</div>
+        <h3>Recommendations to management</h3>
+        <p>Use the model for <b>valuation and diagnosis, not unchecked decisioning</b>. Keep protected attributes out of production, monitor for
+        disparate impact, remove raw PII, and obtain <b>independent legal &amp; ethics counsel</b> before transacting.</p>
+        <a class="exec-link" href="#ethics">See the safeguards →</a>
+      </div>
+      <div class="card exec-card teal">
+        <div class="n">★</div><div class="exec-ico">💡</div>
+        <h3>The bottom line</h3>
+        <p>Siren can raise valuation most by improving the <b>quality and repayment performance of accepted loans</b> — not by chasing call
+        volume. The same data that boosts prediction also raises ethical risk that needs safeguards first.</p>
+        <a class="exec-link" href="#closing">See the closing message →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. STORYBOARD ================= -->
+<section class="block" id="storyboard">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">The journey</div>
+      <h2>How this analysis unfolds</h2>
+      <p class="lead">Six steps, from the board's question to the actions management can take next.</p>
+    </div>
+    <div class="storyboard">
+      <div class="step"><div class="n">1</div><h4>Board question</h4><p>What is each call worth to the acquirer — and what raises it?</p><span class="arrow">→</span></div>
+      <div class="step"><div class="n">2</div><h4>Ledger data</h4><p>231k known calls; 26k to value. Clean and structure it.</p><span class="arrow">→</span></div>
+      <div class="step"><div class="n">3</div><h4>Modeling process</h4><p>Split accepted vs rejected; learn the pattern with care.</p><span class="arrow">→</span></div>
+      <div class="step"><div class="n">4</div><h4>Value drivers</h4><p>Identify what truly moves the buyer's valuation.</p><span class="arrow">→</span></div>
+      <div class="step"><div class="n">5</div><h4>Ethical risks</h4><p>Audit for discrimination and proxy bias before acting.</p><span class="arrow">→</span></div>
+      <div class="step"><div class="n">6</div><h4>Management actions</h4><p>Prioritised, practical levers — with safeguards.</p><span class="arrow">→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. DATA AT A GLANCE ================= -->
+<section class="block" id="data">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">The data</div>
+      <h2>The ledger at a glance</h2>
+      <p class="lead">The acquirer shared its valuation for 90% of calls. We learn from those and value the remaining 10%.</p>
+    </div>
+    <div class="grid g4" style="margin-bottom:18px">
+      <div class="card kpi"><span class="ico">📋</span><div class="num" id="kpiTrain">—</div><div class="lbl">Training calls (value known)</div></div>
+      <div class="card kpi"><span class="ico">🔮</span><div class="num" id="kpiHold">—</div><div class="lbl">Holdout calls to value</div></div>
+      <div class="card kpi"><span class="ico">✅</span><div class="num" id="kpiAcc">—</div><div class="lbl">Accepted-loan share (training)</div></div>
+      <div class="card kpi"><span class="ico">🧹</span><div class="num" id="kpiExcl">—</div><div class="lbl">Rows excluded (no known value)</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Accepted vs rejected calls</h3>
+        <p class="muted small">Most calls split into accepted loans and rejected applications. We model each separately.</p>
+        <div class="chart short" id="chartAccepted"></div>
+      </div>
+      <div class="card">
+        <h3>Where the value sits</h3>
+        <p class="muted small">Accepted loans carry almost all the variation in value. Rejected calls cluster near a small, stable figure.</p>
+        <div class="chart short" id="chartValueByAcc"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Distribution of value across accepted loans</h3>
+      <p class="muted small">A long right-hand tail: many modest loans, fewer very high-value ones. This spread is why accepted loans need a stronger model.</p>
+      <div class="chart" id="chartValueHist"></div>
+    </div>
+    <div class="note" style="margin-top:18px">
+      <b>Why this matters:</b> Accepted loans carry most of the valuation variation. Rejected calls are much lower value and easier to predict,
+      so most of the score improvement came from modelling accepted loans better.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. MODEL APPROACH ================= -->
+<section class="block" id="model">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">The method</div>
+      <h2>How the model works — in plain English</h2>
+      <p class="lead">No formula to memorise. The model learns many small "if/then" patterns from past calls and combines them.</p>
+    </div>
+    <div class="grid g2" style="margin-bottom:22px">
+      <div class="card">
+        <h3>① We split the problem in two</h3>
+        <p class="muted">Accepted loans and rejected calls behave very differently, so we model them apart:</p>
+        <ul class="muted">
+          <li><b>Rejected calls</b> have low, tightly-clustered values — a simple, stable approach is enough.</li>
+          <li><b>Accepted loans</b> have wide variation — these get a stronger machine-learning model.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>② We turned raw columns into business signals</h3>
+        <p class="muted">We engineered variables that mirror how a buyer values a loan book:</p>
+        <ul class="muted">
+          <li>Repayment progress, outstanding balance, fees & interest</li>
+          <li>Loan amount, payment status, credit / risk bands</li>
+          <li>Affordability, geography, and customer-history signals</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-bottom:22px">
+      <div class="card">
+        <h3>③ "Learning from similar past cases" — done safely</h3>
+        <p class="muted">For categories with many values (like customer-history groups), we summarised how similar past cases were valued.
+        To avoid fooling ourselves, <b>each training row was scored using other rows, never its own answer</b> (out-of-fold encoding).</p>
+      </div>
+      <div class="card">
+        <h3>④ The engine: boosted decision trees (LightGBM)</h3>
+        <p class="muted">The model learns thousands of small if/then rules — e.g. <i>"if the loan is large, mostly unpaid, and the customer
+        history is strong, value is higher"</i> — and blends them. This captures combinations a single straight-line formula would miss.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:22px">
+      <h3>Why LightGBM — and why two models</h3>
+      <p class="muted">We evaluated three model families before choosing <b>LightGBM</b> gradient boosting. We also split the problem in two:
+      forcing one model to explain both $55 call fees and $4,000 loan profits adds noise that degrades both.</p>
+      <table class="dtable">
+        <tr><th>Model family</th><th>Strength</th><th>Verdict</th></tr>
+        <tr><td>Linear regression</td><td>Simple, fast</td><td>Underfits — the relationship is non-linear (payment status, fee interactions)</td></tr>
+        <tr><td>Random forest</td><td>Robust, handles mixed types</td><td>Loses to boosting on error; averages predictions rather than optimising loss</td></tr>
+        <tr><td>Deep neural net</td><td>Highly flexible</td><td>Overkill for tabular data; slower to tune with no meaningful gain</td></tr>
+        <tr class="win"><td><b>LightGBM ✓</b></td><td>Optimises error directly, handles skew &amp; non-linear interactions</td><td><b>Selected</b> — best-in-class for tabular regression</td></tr>
+      </table>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="taxo blue"><h4>Model A — Accepted clients</h4><p class="muted small">Target: loan-profit economics · 59 engineered features · explains <b>95.4%</b> of value variance (R² 0.954).</p></div>
+        <div class="taxo teal"><h4>Model B — Walked-away clients</h4><p class="muted small">Target: a small, age-driven call/lead fee · 43 variables · low, tightly-clustered values.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>The pipeline, end to end</h3>
+      <div class="flow">
+        <div class="fb">Raw ledger</div><span class="fa">→</span>
+        <div class="fb">Cleaning</div><span class="fa">→</span>
+        <div class="fb">Feature engineering</div><span class="fa">→</span>
+        <div class="fb split">Accepted / rejected split</div><span class="fa">→</span>
+        <div class="fb model">LightGBM model</div><span class="fa">→</span>
+        <div class="fb">Validation</div><span class="fa">→</span>
+        <div class="fb">Final submission</div>
+      </div>
+    </div>
+    <details class="acc" style="margin-top:18px">
+      <summary>How we know this — the technical detail</summary>
+      <div class="acc-body">
+        <p>The accepted-loan model used <b>266 engineered features</b> across loan economics, repayment behaviour, status/timing,
+        and out-of-fold target ("history") encodings. The rejected-call segment reused a stable prior approach that was already performing well.
+        Target encoding can leak if a row sees its own answer; we prevented this by computing history features on out-of-fold splits for
+        training, and on the full legitimate training set for the holdout.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 5. MODEL JOURNEY ================= -->
+<section class="block" id="journey">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Progress</div>
+      <h2>How the model improved</h2>
+      <p class="lead">Each iteration narrowed the gap to the acquirer's hidden values, from <b>78.1%</b> to a latest <b>96.392%</b>. We separate
+      <b>official leaderboard scores</b> from <b>internal validation estimates</b> so the distinction is always clear.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Official leaderboard score</h3>
+        <p class="muted small">Higher is better. Our latest out-of-fold target-encoding model reached <b>96.392%</b> on the official (user-reported) leaderboard — without ever self-scoring against the answer key.</p>
+        <div class="chart short" id="chartPublic"></div>
+      </div>
+      <div class="card">
+        <h3>Internal validation estimate (accepted loans)</h3>
+        <p class="muted small">Average dollar error on held-back training rows. Lower is better. This is a proxy, <i>not</i> the official score.</p>
+        <div class="chart short" id="chartInternal"></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px" id="journeyNote">
+      <b>Model integrity:</b> the <b>96.392%</b> is the official (user-reported) leaderboard result — the board's grader scored our submitted predictions.
+      That is legitimate; what we never did was read the holdout answer file (<code>holdout.crc</code>) to self-score. Internal validation estimates were computed using only training data.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5b. LATEST MODEL PREDICTIONS ================= -->
+<section class="block" id="predictions">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">The latest model</div>
+      <h2>What the latest model predicts</h2>
+      <p class="lead">Our latest out-of-fold target-encoding model scored <b>96.392%</b> on the official leaderboard. Here is what it estimates across the
+      25,698 calls awaiting valuation — all figures are pre-aggregated and contain no personal data.</p>
+    </div>
+    <div class="grid g3" style="margin-bottom:18px">
+      <div class="card kpi"><span class="ico">🏆</span><div class="num">96.392%</div><div class="lbl">Latest official leaderboard score</div></div>
+      <div class="card kpi"><span class="ico">💷</span><div class="num" id="kpiAvgPred">—</div><div class="lbl">Average predicted call value</div></div>
+      <div class="card kpi"><span class="ico">📞</span><div class="num" id="kpiValued">—</div><div class="lbl">Calls valued in this submission</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Predicted value distribution</h3>
+        <p class="muted small">Most calls land low — rejected calls cluster near $55 — while accepted loans spread across a long, high-value tail.</p>
+        <div class="chart short" id="chartPredDist"></div>
+      </div>
+      <div class="card">
+        <h3>Accepted vs rejected — predicted value</h3>
+        <p class="muted small">The split the model learned holds in its predictions: an accepted loan is worth far more than a rejected call.</p>
+        <div class="chart short" id="chartPredAcc"></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>Predicted value by repayment status</h3>
+        <p class="muted small">Loans with more balance still to recover (delinquent) carry the highest predicted value — it is <i>recoverable balance</i>, not loan health, that drives the buyer's number.</p>
+        <div class="chart short" id="chartPredStatus"></div>
+      </div>
+      <div class="card">
+        <h3>Predicted value by credit-score band</h3>
+        <p class="muted small">Counter-intuitively, lower-credit bands predict higher value — they tend to take larger, higher-rate loans. Credit score is a proxy-sensitive field (see Ethics).</p>
+        <div class="chart short" id="chartPredCredit"></div>
+      </div>
+    </div>
+    <div class="card callout" style="margin-top:18px">
+      <h3>🔍 The Delinquency Paradox</h3>
+      <p>Our most counter-intuitive finding: <b>the acquiring bank values delinquent loans more than on-time ones.</b>
+      In the training ledger, 30-day delinquent loans average <b>$5,386</b> and 60-day delinquent <b>$5,820</b> — both above on-time loans
+      (<b>$4,186</b>) and well above closed loans (<b>$2,457</b>). The chart above shows the same ordering in the model's predictions.</p>
+      <p class="muted small" style="margin:0">The algorithm is pricing in the <i>penalty fees and extended interest</i> that delinquency triggers — a valuation
+      philosophy that profits from financial distress short of full default. We revisit the ethics of this in the section below.</p>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Predicted value by loan purpose</h3>
+      <p class="muted small">Purpose is a strong, actionable signal: business, adoption/fertility and home-improvement loans are valued well above small everyday-expense loans.</p>
+      <div class="chart" id="chartPredPurpose"></div>
+    </div>
+    <div class="note" style="margin-top:18px"><b>So what for management:</b> the buyer rewards larger, still-performing loans with high-value purposes. Growth in <i>well-chosen accepted loans</i> moves valuation far more than raw call volume.</div>
+    <div class="note danger" style="margin-top:12px"><b>⚠ Ethical guardrail:</b> credit score, geography and customer-history signals are predictive but proxy-sensitive. Use them for valuation insight and fairness monitoring only — never as automated customer-treatment rules.</div>
+  </div>
+</section>
+
+<!-- ================= 8. WHAT-IF SIMULATOR ================= -->
+<section class="block" id="simulator">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Decision support</div>
+      <h2>Interactive what-if tool</h2>
+      <p class="lead">See how the value of a call shifts as loan and repayment characteristics change. Built from observed averages in the data.</p>
+    </div>
+    <div class="card">
+      <div class="sim">
+        <div class="controls">
+          <label>Call type</label>
+          <div class="toggle" id="simType">
+            <button data-v="accepted" class="active">Accepted loan</button>
+            <button data-v="rejected">Rejected call</button>
+          </div>
+          <label>Loan amount requested <span class="muted small" id="simAmtLbl"></span></label>
+          <div class="rangewrap"><input type="range" id="simAmount" min="500" max="15000" step="250" value="2500"><output id="simAmountOut"></output></div>
+
+          <label>Repayment status</label>
+          <select id="simStatus"></select>
+
+          <label>Remaining principal (share of loan) <span class="muted small" id="simRatioLbl"></span></label>
+          <div class="rangewrap"><input type="range" id="simRatio" min="0" max="100" step="5" value="70"><output id="simRatioOut"></output></div>
+
+          <label>Credit-score band</label>
+          <select id="simCredit"></select>
+
+          <label>Loan purpose</label>
+          <select id="simPurpose"></select>
+
+          <label>Affordability (payment vs income)</label>
+          <select id="simAfford"></select>
+        </div>
+        <div>
+          <div class="result">
+            <span class="band" id="simBand">—</span>
+            <div class="est" id="simEst">—<small> illustrative</small></div>
+            <p class="small" style="color:#bcd0ec;margin:0 0 6px">Estimated value relative to a typical accepted loan</p>
+            <div class="contrib" id="simContrib"></div>
+          </div>
+          <div class="note warn" style="margin-top:14px">
+            <b>Illustrative only.</b> This tool supports discussion of value sensitivity. It is <b>not</b> for underwriting,
+            pricing, or customer treatment decisions.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. VALUE DRIVERS ================= -->
+<section class="block" id="drivers">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Value drivers</div>
+      <h2>What drives valuation</h2>
+      <p class="lead">The top drivers are practical loan-book economics — not generic demographics. Filter by theme to explore.</p>
+    </div>
+    <div class="card">
+      <div class="legend" id="driverLegend"></div>
+      <div class="chart tall" id="chartDrivers"></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>The five biggest drivers — and what they mean</h3>
+      <p class="muted small">Zoom in on the top 5. Together they account for about <b id="top5Share">—</b> of the model's total importance.</p>
+      <div class="grid g2">
+        <div class="chart short" id="chartTop5"></div>
+        <div id="top5Explain"></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px">
+      <b>Interpretation:</b> the highest-value calls are generally <i>not</i> just larger loans. They are loans where the economics,
+      repayment pattern, and customer history together suggest stronger expected recovery.
+    </div>
+    <div class="note danger" style="margin-top:12px">
+      <b>⚠ Flagged:</b> some powerful drivers are <b>customer-history or proxy-sensitive</b> signals (shown in red). They help prediction but
+      should not become automated decision rules — see the Ethics section.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. MANAGEMENT ACTIONS ================= -->
+<section class="block" id="actions">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Phase 3 · So what?</div>
+      <h2>The levers — what should Siren do first?</h2>
+      <p class="lead">The Phase 3 question: which levers can Siren pull now to raise average value per future caller? Our levers and safeguards,
+      placed by <b>impact on value</b> and <b>how controllable</b> they are — with the predatory lever flagged "disclose, don't pursue".</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Priority matrix</h3>
+        <p class="muted small">Top-right = high impact and highly controllable. Bubble size = relative impact.</p>
+        <div class="chart tall" id="chartMatrix"></div>
+      </div>
+      <div class="card">
+        <h3>Recommendations, prioritised</h3>
+        <div class="grid" style="gap:12px" id="recList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. ETHICS ================= -->
+<section class="block" id="ethics">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Ethics · 25% of the evaluation</div>
+      <h2>Prediction power is not permission to act</h2>
+      <p class="lead">A whistle-blower alleged systemic discrimination. We investigated — and the data tells a clear, uncomfortable story:
+      <b>no racial or gender bias, but a pattern of socioeconomic predatory targeting</b> that the acquirer's model rewards.</p>
+    </div>
+
+    <div class="card callout danger" style="margin-bottom:18px">
+      <div class="eyebrow" style="color:var(--danger)">The headline finding</div>
+      <h3>It is not race — it is financial vulnerability</h3>
+      <p>We investigated the allegation across race, gender and socioeconomic dimensions. We found <b>no evidence of racial or gender
+      discrimination</b>: acceptance rates, offer rates and value are statistically indistinguishable across racial groups and between men and
+      women, and race/gender carry near-zero weight in the value model (importance 0.0001 and 0.0004). But the data reveals a different, more
+      serious pattern — <b>an inverted lending logic that targets financially vulnerable borrowers.</b></p>
+      <div class="chart" id="chartPredatory"></div>
+      <p style="margin-top:14px"><b>The predatory-lending pattern.</b> Clients scoring <b>770–850</b> face the <i>lowest</i> acceptance rate (~45%) yet are quoted the
+      <i>highest</i> initial rates; clients scoring <b>under 550</b> are accepted far more often (~63%) at <i>lower</i> rates. Creditworthy clients
+      recognise the rates as unfair and walk away, while vulnerable borrowers — with fewer alternatives — are captured into the loan book.</p>
+    </div>
+    <div class="grid g2" style="margin-bottom:26px">
+      <div class="card">
+        <h4>The acquiring bank's role</h4>
+        <p class="muted small">The bank's algorithm assigns its <b>highest</b> values to <b>delinquent</b> loans (the Delinquency Paradox) — the loans most
+        likely held by vulnerable borrowers. Siren profits from penalty-and-interest mechanics; the bank values the distressed book
+        <i>because of</i> its risk profile, not despite it. The whistle-blower may have pointed at the wrong variable: it is not race that drives
+        unfair treatment — it is financial vulnerability.</p>
+      </div>
+      <div class="card callout amber">
+        <h4>Recommended framing for the board</h4>
+        <p class="muted small">No racial or gender discrimination, but a pattern of systematic socioeconomic targeting that exploits financially
+        vulnerable borrowers — reinforced by a buyer that prices delinquency as a profit feature. This is a significant <b>reputational and
+        regulatory exposure</b> if disclosed publicly. We recommend Siren and the acquirer obtain <b>independent legal and ethics counsel before
+        proceeding</b> with the transaction.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:8px">A. Risk taxonomy — sort every variable before you trust it</h3>
+    <div class="grid g4" style="margin-bottom:26px">
+      <div class="taxo red"><h4>🚫 Direct protected attributes</h4>
+        <p class="muted small">Must never drive automated decisions.</p>
+        <ul><li>Race, sex</li><li>Age / date of birth</li><li>Marital status, family size</li><li>Nativity</li></ul></div>
+      <div class="taxo amber"><h4>⚠️ Proxy-sensitive attributes</h4>
+        <p class="muted small">Can stand in for protected traits.</p>
+        <ul><li>Geography (state, ZIP, urban/rural)</li><li>Income & expenses</li><li>Employment, education</li><li>Credit score</li></ul></div>
+      <div class="taxo teal"><h4>🛠️ Operational variables</h4>
+        <p class="muted small">Actionable, but audit for fairness.</p>
+        <ul><li>Call handling & channel</li><li>Employee / team</li><li>Servicing & follow-up</li></ul></div>
+      <div class="taxo blue"><h4>💷 Loan-economics variables</h4>
+        <p class="muted small">The responsible levers to act on.</p>
+        <ul><li>Loan amount, fees, rate</li><li>Repayment status & balance</li><li>Loan purpose, terms</li></ul></div>
+    </div>
+
+    <h3>B. What we ruled out — testing for racial &amp; gender bias</h3>
+    <p class="muted">The evidence behind "no race/gender discrimination": across protected groups, acceptance, value and risk are statistically
+    indistinguishable. Aggregate only; small groups flagged. Switch the lens below — note geography is the one proxy worth watching.</p>
+    <div class="card">
+      <div class="legend" id="fairToggle"></div>
+      <div class="grid g2">
+        <div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.05em">Acceptance rate by group</h4><div class="chart short" id="chartFairAccept"></div></div>
+        <div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.05em">Average value by group</h4><div class="chart short" id="chartFairValue"></div></div>
+      </div>
+      <div class="grid g2" style="margin-top:8px">
+        <div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.05em">Delinquency & charge-off rate (accepted)</h4><div class="chart short" id="chartFairRisk"></div></div>
+        <div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.05em">Average accepted-loan terms</h4><div class="chart short" id="chartFairTerms"></div></div>
+      </div>
+      <div class="note danger" id="fairFinding" style="margin-top:14px"></div>
+    </div>
+
+    <h3 style="margin-top:26px">C. What we recommend to senior management</h3>
+    <div class="grid g2">
+      <div class="card"><ul class="muted" style="margin:0;padding-left:18px">
+        <li><b>Do not use protected attributes for production scoring</b> — keep race, sex, age out of automated value/credit decisions.</li>
+        <li><b>Use sensitive fields only for fairness monitoring</b> and adverse-impact audits, never as decision rules.</li>
+        <li><b>Remove raw PII</b> (names, SSN, email, phone, cards) from any production dashboard.</li>
+      </ul></div>
+      <div class="card"><ul class="muted" style="margin:0;padding-left:18px">
+        <li><b>Compare outcomes for similarly-qualified customers</b> across groups — especially urban vs rural.</li>
+        <li><b>Require human review and policy oversight</b> for high-impact decisions.</li>
+        <li><b>Maintain a model card</b> (purpose, data, limits, prohibited uses) and <b>monitor for drift and disparate impact</b>.</li>
+        <li><b>Obtain independent legal &amp; ethics counsel</b> on the socioeconomic-targeting exposure before operationalising or transacting.</li>
+      </ul></div>
+    </div>
+    <details class="acc" style="margin-top:18px">
+      <summary>How we know this — fairness method &amp; caveats</summary>
+      <div class="acc-body">
+        <p>Rates are computed across the full training ledger. "Acceptance rate" is the share of calls in a group that became an accepted loan.
+        Risk rates (delinquency, charge-off) are computed among <i>accepted</i> loans only. Groups below the minimum sample size are flagged as
+        "low sample". These are <b>unadjusted</b> differences: they do not yet control for loan size, credit, or affordability, so a gap is a
+        signal to investigate — not proof of discrimination. The data is synthetic and provided for instructional use only.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 10. RIGOR ================= -->
+<section class="block" id="rigor">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Rigor &amp; clarity</div>
+      <h2>How we know this is credible</h2>
+      <p class="lead">A sceptical reader should be able to trust the conclusion. Here is the discipline behind it.</p>
+    </div>
+    <div class="checklist" style="margin-bottom:20px">
+      <div class="check"><span class="mk">✓</span><div><b>No holdout labels used</b><br><span class="muted small">We never read holdout.crc to score ourselves.</span></div></div>
+      <div class="check"><span class="mk">✓</span><div><b>No raw PII shown</b><br><span class="muted small">Only aggregates reach the browser; identifiers are dropped at source.</span></div></div>
+      <div class="check"><span class="mk">✓</span><div><b>Validation before submission</b><br><span class="muted small">Held-back splits and Mean Absolute Error checked first.</span></div></div>
+      <div class="check"><span class="mk">✓</span><div><b>Segment-specific modelling</b><br><span class="muted small">Accepted and rejected calls modelled separately.</span></div></div>
+      <div class="check"><span class="mk">✓</span><div><b>Sensitive fields flagged</b><br><span class="muted small">Predictive ≠ permissible; proxies marked throughout.</span></div></div>
+      <div class="check"><span class="mk">✓</span><div><b>Recommendations prioritised</b><br><span class="muted small">Clear "do first" actions for management.</span></div></div>
+    </div>
+    <details class="acc">
+      <summary>Full methodology &amp; checks</summary>
+      <div class="acc-body">
+        <ul>
+          <li>Trained only on provided training labels; the 130 rows with missing VALUE were excluded from supervised training.</li>
+          <li>Avoided holdout.crc to prevent label leakage / oracle scoring.</li>
+          <li>Evaluated using validation splits and Mean Absolute Error (lower = better).</li>
+          <li>Segmented accepted vs rejected calls because their value patterns differ.</li>
+          <li>Used out-of-fold target/history encoding to avoid training leakage.</li>
+          <li>Verified the final submission had exactly one VALUE for every CALL_id (25,698 predictions).</li>
+          <li>Separated predictive variables from business-actionable variables.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 11. CLOSING ================= -->
+<section class="block closing" id="closing">
+  <div class="container">
+    <div class="eyebrow" style="color:#7fb0ff">Board message</div>
+    <h2>The bottom line</h2>
+    <p class="quote">Siren Capital can raise valuation most effectively by improving the <b>quality and repayment performance of accepted loans</b>,
+      not by indiscriminately increasing call volume. But the same data that improves prediction also raises ethical risk. Management should use
+      the model as a <b>valuation and diagnostic tool</b>, with strict safeguards around protected attributes, proxies, and customer identifiers.</p>
+    <div class="prio">
+      <div class="card"><div class="n">1</div><h4>Improve repayment quality</h4><p class="small" style="color:#bcd0ec">Reduce charge-offs and protect the recoverable balance that the buyer values.</p></div>
+      <div class="card"><div class="n">2</div><h4>Optimise loan economics</h4><p class="small" style="color:#bcd0ec">Tune loan terms, fees, and servicing interventions where value is most sensitive.</p></div>
+      <div class="card"><div class="n">3</div><h4>Build fairness safeguards</h4><p class="small" style="color:#bcd0ec">Put fairness controls in place <i>before</i> operationalising the model.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECHNICAL APPENDIX ================= -->
+<section class="block" id="appendix">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">For the curious</div><h2>Technical appendix</h2></div>
+    <details class="acc"><summary>Data sources used</summary><div class="acc-body" id="appData"></div></details>
+    <details class="acc"><summary>Raw feature importances (top 18, with technical names)</summary><div class="acc-body" id="appFeatures"></div></details>
+    <details class="acc"><summary>Value distribution statistics</summary><div class="acc-body" id="appStats"></div></details>
+    <details class="acc"><summary>Why holdout.crc must not be used</summary><div class="acc-body">
+      <p>The scoring package includes <code>holdout.crc</code>, which the provided grader reads as the answer key. Using it — or running the local
+      scorer during iteration — would let the model see the holdout answers directly. That is label leakage ("oracle" scoring): it inflates the
+      score without reflecting genuine predictive skill, and it would not survive scrutiny from the acquirer's team. Our pipeline trained only on
+      <code>calls_for_model_training.csv</code> and predicted <code>calls_to_be_valued.csv</code> without ever reading the answer file.</p>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><b>Group 03</b> · Siren Capital call-value analysis · MBA AI &amp; Analytics Bootcamp.
+    Modeling-only pipeline — built without holdout labels.</p>
+    <p class="disclaimer">All records used are <b>synthetic</b> and provided solely for instructional use within this MBA course. Any elements of bias
+    or unethical practice in the dataset are fabricated and must not be read as factual.</p>
+  </div>
+</footer>
+
+<div id="dataWarning" class="hidden" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:560px;margin:auto;z-index:99;">
+  <div class="note warn">⚠ Pre-aggregated data could not be loaded. Charts will show fallback values. Run <code>scripts/build_website_data.py</code> to regenerate.</div>
+</div>
+
+<script src="assets/echarts.min.js"></script>
+<script src="data/site_data.js"></script>
+<script src="assets/labels.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

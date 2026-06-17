@@ -1,0 +1,41 @@
+{
+  "public_scores": [
+    {
+      "label": "Clean modeling-only baseline",
+      "score": 78.114,
+      "kind": "Official leaderboard score"
+    },
+    {
+      "label": "Improved modeling-only model",
+      "score": 87.302,
+      "kind": "Official leaderboard score"
+    },
+    {
+      "label": "Latest OOF target-encoding model",
+      "score": 96.392,
+      "kind": "Official leaderboard score (user-reported)"
+    }
+  ],
+  "internal_validation": [
+    {
+      "label": "Conservative baseline",
+      "mae": 886,
+      "desc": "Simple formula + linear model"
+    },
+    {
+      "label": "Boosted-tree model",
+      "mae": 524,
+      "desc": "LightGBM on richer features"
+    },
+    {
+      "label": "Current model",
+      "mae": 132,
+      "desc": "Out-of-fold history features + LightGBM"
+    }
+  ],
+  "metric": "Mean Absolute Error (lower = better); scores are leaderboard %.",
+  "prediction": {
+    "avg_predicted": 2256.59,
+    "n": 25698
+  }
+}

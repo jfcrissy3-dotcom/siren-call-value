@@ -1,0 +1,96 @@
+{
+  "total_importance": 13860,
+  "n_features_total": 257,
+  "features": [
+    {
+      "feature": "LOAN_REPAYMENT_outstanding_principal_to_amt",
+      "importance": 1500,
+      "share": 10.8
+    },
+    {
+      "feature": "TE_CLIENT_census_id_mean",
+      "importance": 1369,
+      "share": 9.9
+    },
+    {
+      "feature": "paid_plus_outstanding_to_amt",
+      "importance": 1104,
+      "share": 8.0
+    },
+    {
+      "feature": "TE_CLIENT_census_id_median",
+      "importance": 863,
+      "share": 6.2
+    },
+    {
+      "feature": "paid_plus_outstanding",
+      "importance": 632,
+      "share": 4.6
+    },
+    {
+      "feature": "TE_CLIENT_census_id_count",
+      "importance": 617,
+      "share": 4.5
+    },
+    {
+      "feature": "total_outstanding_to_amt",
+      "importance": 614,
+      "share": 4.4
+    },
+    {
+      "feature": "LOAN_REPAYMENT_outstanding_principal",
+      "importance": 500,
+      "share": 3.6
+    },
+    {
+      "feature": "LOAN_APPLICATION_requested_amount",
+      "importance": 370,
+      "share": 2.7
+    },
+    {
+      "feature": "LOAN_REPAYMENT_total_amount_paid",
+      "importance": 284,
+      "share": 2.0
+    },
+    {
+      "feature": "LOAN_REPAYMENT_amount_paid_to_fees_and_interest",
+      "importance": 260,
+      "share": 1.9
+    },
+    {
+      "feature": "CAT_LOAN_APPLICATION_loan_purpose",
+      "importance": 218,
+      "share": 1.6
+    },
+    {
+      "feature": "LOAN_REPAYMENT_outstanding_fees_and_interest_to_amt",
+      "importance": 210,
+      "share": 1.5
+    },
+    {
+      "feature": "log1p_paid_plus_outstanding",
+      "importance": 209,
+      "share": 1.5
+    },
+    {
+      "feature": "TE_LOAN_REPAYMENT_payment_status__credit_score_bin_mean",
+      "importance": 206,
+      "share": 1.5
+    },
+    {
+      "feature": "TE_CLIENT_email_mean",
+      "importance": 197,
+      "share": 1.4
+    },
+    {
+      "feature": "amount_paid_plus_outstanding",
+      "importance": 189,
+      "share": 1.4
+    },
+    {
+      "feature": "loan_amount_x_rate",
+      "importance": 179,
+      "share": 1.3
+    }
+  ]
+}
